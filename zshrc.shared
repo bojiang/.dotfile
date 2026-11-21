@@ -297,3 +297,7 @@ export BUN_INSTALL="$HOME/.bun"
 export PATH="$BUN_INSTALL/bin:$PATH"
 export PATH="/opt/homebrew/opt/openjdk/bin:$PATH"
 export PATH="$PATH:$HOME/Library/Android/sdk/build-tools/36.0.0"
+
+if [[ -o interactive && -o login && -n "$SSH_CONNECTION" && -z "$TMUX" && -t 0 && -t 1 ]]; then
+    tmux a || :
+fi
