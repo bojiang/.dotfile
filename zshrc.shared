@@ -5,9 +5,9 @@ fpath=(~/.zsh/completion $fpath)
 export ZSH=$HOME/.oh-my-zsh
 [[ -e ~/.zprofile ]] && source ~/.zprofile
 
-if [ -f $HOME/.dotfile/custom/zshrc ]; then
-	source $HOME/.dotfile/custom/zshrc
-fi
+# if [ -f $HOME/.dotfile/custom/zshrc ]; then
+# 	source $HOME/.dotfile/custom/zshrc
+# fi
 ZSH_THEME="robbyrussell"
 
 CASE_SENSITIVE="true"
