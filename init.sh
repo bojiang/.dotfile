@@ -53,11 +53,11 @@ done
 
 ln -s $PWD/git/.gitignore $HOME/.gitignore
 ln -s $PWD/git/.gitconfig $HOME/.gitconfig
-ln -s $PWD/.claude/CLAUDE.md $HOME/.claude/CLAUDE.md
-ln -s $PWD/.claude/CLAUDE.md $HOME/.codex/AGENTS.md
+ln -s $PWD/AGENTS.md $HOME/.claude/CLAUDE.md
+ln -s $PWD/AGENTS.md $HOME/.codex/AGENTS.md
 ln -s $PWD/.codex/hooks.json $HOME/.codex/hooks.json
 [ -e $HOME/.pi/agent/AGENTS.md -o -L $HOME/.pi/agent/AGENTS.md ] && mv $HOME/.pi/agent/AGENTS.md $BACKUP_DIR/.pi/agent/AGENTS.md
-ln -s $PWD/.pi/agent/AGENTS.md $HOME/.pi/agent/AGENTS.md
+ln -s $PWD/AGENTS.md $HOME/.pi/agent/AGENTS.md
 [ -e $HOME/.pi/agent/extensions/state-hooks.ts -o -L $HOME/.pi/agent/extensions/state-hooks.ts ] && mv $HOME/.pi/agent/extensions/state-hooks.ts $BACKUP_DIR/.pi/agent/extensions/state-hooks.ts
 ln -s $PWD/.pi/extensions/state-hooks.ts $HOME/.pi/agent/extensions/state-hooks.ts
 [ -e $HOME/.pi/agent/skills -o -L $HOME/.pi/agent/skills ] && mv $HOME/.pi/agent/skills $BACKUP_DIR/.pi/agent/skills

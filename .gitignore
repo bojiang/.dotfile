@@ -1,4 +1,6 @@
 cache/
+.claude/
+.codex/
 backup/
 /custom/
 .tmux/resurrect/
