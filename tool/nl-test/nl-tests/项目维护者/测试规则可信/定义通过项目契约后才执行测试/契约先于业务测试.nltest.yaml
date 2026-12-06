@@ -1,0 +1,26 @@
+version: "1"
+defaults:
+  box: whitebox
+  isolation: readonly
+tests:
+  - id: meta-contract-gates-project-tests
+    title: Project NL Test contracts govern definitions before business execution
+    origin:
+      date: "2026-11-29"
+      ref: "Project meta NL Test requirement"
+      quote: "项目可以指定应用于项目里的 NL Tests 的 NL Test，并提供初始模板。"
+    context:
+      - PROTOCOL.md
+    spec: |
+      Verify that meta.nltest.yaml uses the existing suite format and governs
+      ordinary NL Test definitions in its directory and descendants, excluding
+      itself and other meta suites. Nested contracts apply within their subtrees.
+      Applicable contracts must finish before any selected business test executes.
+      A contract failure, execution error, or cancellation must prevent business
+      execution and make the run unsuccessful. Selecting business IDs with --only
+      must retain their applicable contracts.
+      Each contract runs in one agent session whose prompt lists the governed
+      ordinary definition paths as its review scope and asks for review of
+      definitions without executing their business specifications.
+      An editable starter suite must be supplied with documented setup steps.
+      Inspect implementation and evidence; do not launch nested nl-test runs.

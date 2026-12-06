@@ -1,0 +1,34 @@
+version: "1"
+defaults:
+  box: whitebox
+  isolation: readonly
+tests:
+  - id: nl-test-structure-and-causal-chain
+    title: NL Test paths express the stakeholder's causal chain
+    spec: |
+      Every ordinary NL Test file must follow this four-level structure:
+      nl-tests/<Stakeholder>/<Interest>/<Expectation>/<test>.nltest.yaml.
+      The first level identifies the Stakeholder, the second their Interest,
+      the third their Expectation, and the fourth the test file.
+      The causal links must hold: the Interest belongs to the Stakeholder,
+      the Expectation serves that Interest, and the test checks that Expectation.
+      Meta suites themselves are exempt; this rule applies to ordinary tests.
+  - id: nl-test-stakeholder-subject
+    title: NL Tests pass the stakeholder subject check
+    spec: |
+      Every ordinary NL Test must pass the subject check: its statement must
+      express a result that its corresponding Stakeholder can perceive and judge.
+      Read the Stakeholder as the subject of the test's statement and determine
+      whether that Stakeholder can judge the result described.
+
+      Counterexample:
+      用户/易用性/配置UI能看懂用途/依赖的CLI不要暴露出来.nl-test.yaml
+      This fails because 用户 cannot judge this implementation constraint.
+      The rejection concerns the subject, not the example's filename suffix.
+
+      Positive example:
+      用户/易用性/配置UI能看懂用途/界面可见概念不应超出用户需要知道的概念.nltest.yaml
+      The user's original description is:
+      “界面上的东西，可见概念不应大于需要知道的概念”
+      The user can perceive and judge the concepts visible in the interface
+      against what they need to know.

@@ -1,0 +1,114 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/bojiang/nl-test/schema/nl-test.v1.schema.json",
+  "title": "NL Test Suite v1",
+  "type": "object",
+  "required": ["version", "tests"],
+  "additionalProperties": false,
+  "properties": {
+    "version": { "type": "string", "const": "1" },
+    "defaults": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "agent": { "type": "string", "enum": ["pi", "agy", "claude", "codex"] },
+        "model": { "type": "string" },
+        "mode": { "type": "string", "enum": ["normal", "yolo"] },
+        "box": { "type": "string", "enum": ["blackbox", "whitebox"] },
+        "isolation": { "type": "string", "enum": ["readonly", "worktree", "tempdir"] },
+        "timeout": { "type": "string" },
+        "origin": {
+          "oneOf": [
+            { "type": "string" },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "date": { "type": "string" },
+                "ref": { "type": "string" },
+                "quote": { "type": "string" }
+              }
+            }
+          ]
+        },
+        "context": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "tests": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "required": ["id"],
+        "additionalProperties": false,
+        "properties": {
+          "id": { "type": "string", "minLength": 1 },
+          "title": { "type": "string" },
+          "origin": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "date": { "type": "string" },
+                  "ref": { "type": "string" },
+                  "quote": { "type": "string" }
+                }
+              }
+            ]
+          },
+          "context": { "type": "array", "items": { "type": "string" } },
+          "spec": { "type": "string" },
+          "spec_file": { "type": "string" },
+          "agent": { "type": "string", "enum": ["pi", "agy", "claude", "codex"] },
+          "model": { "type": "string" },
+          "mode": { "type": "string", "enum": ["normal", "yolo"] },
+          "box": { "type": "string", "enum": ["blackbox", "whitebox"] },
+          "isolation": { "type": "string", "enum": ["readonly", "worktree", "tempdir"] },
+          "parallel_group": { "type": "string" },
+          "depends_on": { "type": "array", "items": { "type": "string" } },
+          "timeout": { "type": "string" },
+          "preflight": {
+            "oneOf": [
+              { "type": "string" },
+              {
+                "type": "object",
+                "required": ["run"],
+                "additionalProperties": false,
+                "properties": {
+                  "run": { "type": "string" },
+                  "if_exit_0": { "type": "string", "enum": ["continue", "pass", "fail", "skip"] },
+                  "if_nonzero": { "type": "string", "enum": ["continue", "pass", "fail", "skip"] }
+                }
+              }
+            ]
+          },
+          "judgment": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "mode": { "type": "string", "enum": ["boolean", "rubric"] },
+              "min_score": { "type": "integer", "minimum": 0, "maximum": 100 },
+              "runs": { "type": "integer", "minimum": 1 },
+              "aggregation": { "type": "string", "enum": ["median", "majority", "all"] },
+              "criteria": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "required": ["name", "weight", "desc"],
+                  "additionalProperties": false,
+                  "properties": {
+                    "name": { "type": "string" },
+                    "weight": { "type": "integer", "minimum": 1 },
+                    "desc": { "type": "string" }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
