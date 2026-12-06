@@ -37,3 +37,9 @@
 [submodule ".config/nvim/data/folke/lazy.nvim"]
 	path = .config/nvim/data/folke/lazy.nvim
 	url = https://github.com/folke/lazy.nvim.git
+[submodule "tool/allium"]
+	path = tool/allium
+	url = https://github.com/juxt/allium.git
+[submodule "tool/allium-tools"]
+	path = tool/allium-tools
+	url = https://github.com/juxt/allium-tools.git
